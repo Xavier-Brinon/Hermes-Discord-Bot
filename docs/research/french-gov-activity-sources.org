@@ -26,8 +26,7 @@ Bottom line for v1:
 
 * 1. Journal officiel « Lois et Décrets » (JORF)
 ** 1.a DILA open-data dumps (=JORF= and =JORFSIMPLE=)
-*Where and licence*
-
+*** Where and licence
 - Directory listing (Apache index): [[https://echanges.dila.gouv.fr/OPENDATA/JORF/][echanges.dila.gouv.fr/OPENDATA/JORF/]]. A
   lighter twin is at [[https://echanges.dila.gouv.fr/OPENDATA/JORFSIMPLE/][echanges.dila.gouv.fr/OPENDATA/JORFSIMPLE/]] (/observed/).
 - Dataset
@@ -37,8 +36,7 @@ Bottom line for v1:
   and the file name and date ([[https://echanges.dila.gouv.fr/OPENDATA/JORF/DILA_JORF_Presentation_20170824.pdf][DILA fiche JORF, 2017]]).
 - Also reachable over FTPS at =ftps://echanges.dila.gouv.fr= ([[https://www.data.gouv.fr/datasets/jorf-les-donnees-de-l-edition-lois-et-decrets-du-journal-officiel/][data.gouv.fr]]).
 
-*Cadence and naming* (/observed/ on the listing)
-
+*** Cadence and naming (observed on the listing)
 - File name: =JORF_YYYYMMDD-HHMMSS.tar.gz=, or
   =JORFSIMPLE_YYYYMMDD-HHMMSS.tar.gz=. The timestamp is in *Paris local time*:
   the listing shows =00:47= for =JORF_20261015-004729.tar.gz=, and its
@@ -61,8 +59,7 @@ Bottom line for v1:
   "s'oblige à utiliser le dernier stock" ([[https://echanges.dila.gouv.fr/OPENDATA/JORF/DILA_JORF_Presentation_20170824.pdf][fiche]]). A daily recap only needs the
   latest increment.
 
-*Weight* (/observed/)
-
+*** Weight (observed)
 | Increment            | =JORF= tar.gz                                      | =JORFSIMPLE= tar.gz   |
 |----------------------+----------------------------------------------------+-----------------------|
 | Night (today's JO)   | 57 KB min / 168 KB median / 505 KB max (115 files) | 49--111 KB (examples) |
@@ -71,8 +68,7 @@ Bottom line for v1:
 The 2026-10-14 evening =JORF= file extracts to 56 MB and 6,067 entries. The
 night file of 2026-10-15 holds 118 texts.
 
-*Archive layout, full =JORF=* (/observed/)
-
+*** Archive layout, full =JORF= (observed)
 #+begin_example
 <stamp>/jorf/global/conteneur/JORF/CONT/…/JORFCONT<id>.xml      ← one per JO issue (sommaire)
 <stamp>/jorf/global/texte/version/JORF/TEXT/…/JORFTEXT<id>.xml  ← text metadata + visas/signataires
@@ -81,16 +77,16 @@ night file of 2026-10-15 holds 118 texts.
 <stamp>/jorf/global/section_ta/JORF/SCTA/…                      ← sections
 #+end_example
 
-*Archive layout, =JORFSIMPLE=* (/observed/). This one is simpler and is the one
-I recommend:
+*** Archive layout, =JORFSIMPLE= (observed)
+This one is simpler and is the one I recommend:
 
 #+begin_example
 <stamp>/jorf/simple/JORF/CONT/…/JORFCONT<id>.xml               ← sommaire
 <stamp>/jorf/simple/JORF/CONT/…/JORFCONT<id>/JORFTEXT<id>.xml  ← one flat file per text, articles inlined
 #+end_example
 
-*Container (=JORFCONT…xml=): the day's sommaire* (/observed/, JO n°0241 of
-2026-10-15)
+*** Container (=JORFCONT…xml=): the day's sommaire
+/Observed/ on JO n°0241 of 2026-10-15.
 
 #+begin_src xml
 <JO><META><META_COMMUN><ID>JORFCONT000054983260</ID>
@@ -108,8 +104,7 @@ The =TM= headings give you the section (Lois, Ordonnances, Décrets..., Textes
 généraux, Mesures nominatives...) and the ministry. =LIEN_TXT= gives the ID and
 full title in JO order.
 
-*Text (=JORFSIMPLE= =JORFTEXT…xml=)* (/observed/)
-
+*** Text in =JORFSIMPLE= =JORFTEXT…xml= (observed)
 #+begin_src xml
 <TEXTE><ID>JORFTEXT000054983265</ID>
 <ID_ELI>https://www.legifrance.gouv.fr/eli/decret/2026/10/14/PRMX2627508D/jo/texte</ID_ELI>
@@ -125,15 +120,15 @@ The full =JORF= =texte/version= file carries the same fields under
 NOR, DATE_PUBLI, DATE_TEXTE) / =META_TEXTE_VERSION= (TITREFULL, MINISTERE), plus
 =SIGNATAIRES= (/observed/).
 
-*=NATURE= values seen* (/observed/, June to mid-October 2026, deduplicated by
-ID): =ARRETE= 5492, =DECRET= 1478, =AVIS= 1308, =DECISION= 944,
-=INFORMATIONS_PARLEMENTAIRES= 596, =ANNONCES= 146, =DELIBERATION= 36, =LISTE=
-33, =LOI= 32, =ARRET= 14, =RAPPORT= 13, =ORDONNANCE= 7, then rare ones
-(=RECOMMANDATION=, =ACCORD_FONCTION_PUBLIQUE=, =AVENANT=, =TABLEAU=, =REMISE=,
-=CITATION=, =EXEQUATUR=, =ACCORD=). A few records have an empty =NATURE=.
+*** =NATURE= values seen
+/Observed/ from June to mid-October 2026, deduplicated by ID: =ARRETE= 5492,
+=DECRET= 1478, =AVIS= 1308, =DECISION= 944, =INFORMATIONS_PARLEMENTAIRES= 596,
+=ANNONCES= 146, =DELIBERATION= 36, =LISTE= 33, =LOI= 32, =ARRET= 14, =RAPPORT=
+13, =ORDONNANCE= 7, then rare ones (=RECOMMANDATION=,
+=ACCORD_FONCTION_PUBLIQUE=, =AVENANT=, =TABLEAU=, =REMISE=, =CITATION=,
+=EXEQUATUR=, =ACCORD=). A few records have an empty =NATURE=.
 
-*Légifrance link*
-
+*** Légifrance link
 - Use the text's own =ID_ELI= (official ELI permalink, /observed/ in the data),
   e.g.
   =https://www.legifrance.gouv.fr/eli/decret/2026/10/14/PRMX2627508D/jo/texte=.
@@ -143,16 +138,14 @@ ID): =ARRETE= 5492, =DECRET= 1478, =AVIS= 1308, =DECISION= 944,
   usual Légifrance permalink, but I could not load it (see 1.e and the
   Unverified list).
 
-*What is excluded*
-
+*** What is excluded
 The data leaves out sensitive individual measures: naturalisations,
 réintégrations, francisation and changes of name. It also leaves out the arrêts
 of the Cour de discipline budgétaire et financière ([[https://echanges.dila.gouv.fr/OPENDATA/JORF/DILA_JORF_Presentation_20170824.pdf][fiche]]; [[https://www.data.gouv.fr/datasets/jorf-les-donnees-de-l-edition-lois-et-decrets-du-journal-officiel/][data.gouv.fr]]). Other
 mesures nominatives and délégations de signature are included.
 
 ** 1.b Légifrance API via PISTE
-*Catalogue and spec*
-
+*** Catalogue and spec
 - The API is "Légifrance", v2.4.2, REST, with "need_approval: No". The CGU file
   is =CGU_Legifrance_API_VF_15-12-2022= ([[https://piste.gouv.fr/api-catalog-sandbox?filter=legifrance][PISTE catalogue]]).
 - The Swagger 2.0 spec is publicly viewable on the [[https://piste.gouv.fr/index.php?option=com_apiportal&view=apitester&usage=api&apitab=tests&apiName=L%C3%A9gifrance&apiId=7e5a0e1d-ffcc-40be-a405-a1a5c1afe950&managerId=3&type=rest&apiVersion=2.4.2&Itemid=179&swaggerVersion=2.0&lang=fr][PISTE API tester]]
@@ -161,7 +154,8 @@ mesures nominatives and délégations de signature are included.
 - The data.gouv.fr service page lists access as "Restreint", free after sign-up
   ([[https://www.data.gouv.fr/dataservices/legifrance][data.gouv.fr/dataservices/legifrance]]).
 
-*Hosts* ([[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][PISTE user guide §12.2]])
+*** Hosts
+Source: [[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][PISTE user guide §12.2]].
 
 |            | API                                 | Token                                                 |
 |------------+-------------------------------------+-------------------------------------------------------|
@@ -172,7 +166,8 @@ The Swagger notes that sandbox data "ne sont pas identiques à celles de
 Production" and that the sandbox "peut être indisponible" (/observed/ in the
 Swagger =info.description=).
 
-*Sign-up steps* ([[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][user guide]], TOC §2, §5--7, §10)
+*** Sign-up steps
+Source: [[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][user guide]], TOC §2, §5--7, §10.
 
 1. Create a piste.gouv.fr account.
 2. Accept the API CGU (§5).
@@ -182,7 +177,8 @@ Swagger =info.description=).
    (client_id/secret, §7.5), and subscribe it to the Légifrance API (§10).
 5. Regenerate the secret about every 3 months (recommended, §7.6).
 
-*OAuth2 flow* ([[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][user guide §9, p. 29--31]])
+*** OAuth2 flow
+Source: [[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][user guide §9, p. 29--31]].
 
 #+begin_example
 POST https://oauth.piste.gouv.fr/api/oauth/token
@@ -196,7 +192,8 @@ grant_type=client_credentials&client_id=…&client_secret=…&scope=openid
 - /Observed/: both token URLs answer =400 invalid_client= to dummy credentials,
   so they are live.
 
-*JO endpoints* (all =POST= with a JSON body; /observed/ in the Swagger)
+*** JO endpoints
+All are =POST= with a JSON body (/observed/ in the Swagger).
 
 | Endpoint                   | Request body (Swagger def)                                                                                                                        | Returns                                                                                                                                                                                                                                                      |
 |----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -214,8 +211,7 @@ lastNJo → jorfCont → jorf, with =nbElement < 2500= and =jorf= preferred over
 the [[https://www.legifrance.gouv.fr/contenu/pied-de-page/foire-aux-questions-api][Légifrance API FAQ]]. That page returned 403 to me, so the steps are taken
 from search-engine extracts (see Unverified).
 
-*Quotas*
-
+*** Quotas
 - The default per application is *20 requests/second*. Going over returns
   HTTP 429. PISTE admins or the API provider can change it, or you can request a
   change ([[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][user guide §7.7, p. 27]]).
@@ -223,8 +219,7 @@ from search-engine extracts (see Unverified).
 - Légifrance-specific quotas are shown only in the PISTE console ([[https://www.data.gouv.fr/dataservices/legifrance][data.gouv.fr]]).
 - A daily recap needs about 2 calls, so quotas are not a concern.
 
-*Terms of use*
-
+*** Terms of use
 - The API is offered "sous
   conditions": [[https://www.legifrance.gouv.fr/contenu/pied-de-page/open-data-et-api][www.legifrance.gouv.fr/contenu/pied-de-page/open-data-et-api]]
   (linked from the Swagger).
@@ -277,8 +272,7 @@ bot-challenge page* to curl, WebFetch and a headless Firefox (/observed/ on
 The links are still fine for humans clicking them in Discord.
 
 * 2. Conseil des ministres compte rendu
-*Where it is published*
-
+** Where it is published
 1. *elysee.fr*. Pattern:
    =https://www.elysee.fr/emmanuel-macron/YYYY/MM/DD/compte-rendu-du-conseil-des-ministres-du-<D>-<mois>-<YYYY>=.
    Example: [[https://www.elysee.fr/emmanuel-macron/2026/10/14/compte-rendu-du-conseil-des-ministres-du-14-octobre-2026][14 Oct 2026]].
@@ -295,8 +289,7 @@ The links are still fine for humans clicking them in Discord.
 3. *vie-publique.fr*. It republishes each CM item as a separate "discours" entry
    (see §3.c).
 
-*Machine-readable feed*
-
+** Machine-readable feed
 - *Élysée RSS 2.0: [[https://www.elysee.fr/feed][www.elysee.fr/feed]]* (/observed/). It has 50 items mixing
   every Élysée publication, and compte rendu items are titled =Compte rendu du
   Conseil des ministres du …=.
@@ -308,7 +301,8 @@ The links are still fine for humans clicking them in Discord.
 - I found no JSON or open-data API for the compte rendu itself. *You still have
   to parse one HTML page, but there is no crawling.*
 
-*Timing* (/observed/ =og:article:published_time= and feed pubDate, Paris time)
+** Timing
+/Observed/ =og:article:published_time= and feed pubDate, Paris time.
 
 | Date        | Published at |
 |-------------+--------------|
@@ -327,7 +321,8 @@ The links are still fine for humans clicking them in Discord.
   a Thursday. The last three councils were 16 Sep, 1 Oct and 14 Oct 2026, so *do
   not assume weekly*. Detect the item from the feed instead.
 
-*Page structure* (/observed/ on the 14 Oct 2026 elysee.fr page)
+** Page structure
+/Observed/ on the 14 Oct 2026 elysee.fr page.
 
 - =<h1>Compte rendu du Conseil des ministres du 14 octobre 2026.</h1>=
 - Section =<h2>= in capitals: =PROJETS DE LOI=, =DECRET=, =MESURES D'ORDRE
@@ -339,8 +334,9 @@ The links are still fine for humans clicking them in Discord.
 - The article body is repeated in the HTML (modal or print copies), so take the
   first occurrence only.
 
-*Verdict:* RSS for discovery plus one HTML page parse. Pure machine-readable
-data exists only through vie-publique (§3.c), and it lags.
+** Verdict
+RSS for discovery plus one HTML page parse. Pure machine-readable data exists
+only through vie-publique (§3.c), and it lags.
 
 * 3. Later phase (brief)
 ** 3.a Assemblée nationale open data
