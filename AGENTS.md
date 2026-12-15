@@ -68,9 +68,10 @@ ticket → branch → self-review → merge → close
 
 1. **Open**: a file `<identifier>--<slug>.org`, named from its front matter
    (the identifier is the creation time, `date +%Y%m%dT%H%M%S`; the tags live
-   only in `#+filetags:`), holding one top-level heading with the triage
-   properties. Copy the header of an existing ticket. A ticket that belongs to a Tracker carries `:TRACKER: <identifier>`
-   and an entry in the Tracker's checklist.
+   only in `#+filetags:`), holding one top-level heading with `:ID:
+   <identifier>` and the triage properties in its drawer. Copy the header of an
+   existing ticket. A ticket that belongs to a Tracker carries
+   `:TRACKER: <identifier>` and an entry in the Tracker's checklist.
 2. **Start**: branch off `main` named after the slug; set the heading to
    `INPROG`.
 3. **Review**: set `REVIEW`, read `git diff main...HEAD` in full. Self-review

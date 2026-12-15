@@ -1,6 +1,6 @@
 #+title: Issues in a private Org file, not Radicle
 #+date: 2026-11-20
-#+status: accepted, amended by emacs-ops ADR 0002 and ADR 0004
+#+status: accepted; amended by emacs-ops ADR 0002, its naming superseded by emacs-ops ADR 0004
 #+issue: 7a615f2
 #+options: toc:nil num:nil ^:{}
 #+startup: showall indent
