@@ -66,10 +66,10 @@ archive (`rad issue show <id>`); a ticket migrated from an issue says
 ticket → branch → self-review → merge → close
 ```
 
-1. **Open**: a file `<identifier>--<slug>__<tags>.org` (Denote naming; the
-   identifier is the creation time, `date +%Y%m%dT%H%M%S`), holding one
-   top-level heading with the triage properties. Copy the header of an existing
-   ticket. A ticket that belongs to a Tracker carries `:TRACKER: <identifier>`
+1. **Open**: a file `<identifier>--<slug>.org`, named from its front matter
+   (the identifier is the creation time, `date +%Y%m%dT%H%M%S`; the tags live
+   only in `#+filetags:`), holding one top-level heading with the triage
+   properties. Copy the header of an existing ticket. A ticket that belongs to a Tracker carries `:TRACKER: <identifier>`
    and an entry in the Tracker's checklist.
 2. **Start**: branch off `main` named after the slug; set the heading to
    `INPROG`.

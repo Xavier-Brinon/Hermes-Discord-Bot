@@ -1,6 +1,6 @@
 #+title: Issues in a private Org file, not Radicle
 #+date: 2026-11-20
-#+status: accepted, amended by emacs-ops ADR 0002
+#+status: accepted, amended by emacs-ops ADR 0002 and ADR 0004
 #+issue: 7a615f2
 #+options: toc:nil num:nil ^:{}
 #+startup: showall indent
@@ -39,3 +39,10 @@ emacs-ops ADR 0002 (=Emacs-ops/Docs/ADR/0002-one-denote-file-per-ticket.org=)
 replaces the single =issues.org= with one Denote-named file per ticket. Closing
 still deletes the ticket. emacs-ops ADR 0001 adds a public GitHub backlog beside
 the private Org one.
+
+* Superseded in part
+emacs-ops ADR 0004
+(=Emacs-ops/Docs/ADR/0004-name-each-ticket-from-its-front-matter.org=,
+2026-12-15) supersedes the ticket naming of the amendment above: a ticket file
+is named =<identifier>--<slug>.org= from its front matter, with no tags in the
+name, and tickets link to each other with =id:= links.
