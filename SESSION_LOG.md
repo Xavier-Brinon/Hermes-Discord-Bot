@@ -2132,7 +2132,7 @@ MINIMAL
 ## Post-Flight Entry
 
 ### Reflex Audit
-PASSED. The change matches the Pre-Flight commitment: 23 flagged items and the Unverified list's other bold leads became description-list items, three bold spans lost their outer marker, three tables got captions, and the doc became an index of five children, with section 1 split again into five. Each contents entry has a recap. `jorf.js` names the section 1 index. This entry was written after the edits, from the plan made before them; a trial split on a scratch copy came first.
+PASSED. The change matches the Pre-Flight commitment. The lint at `056e2cd` gave 17 bold-term, 6 nested-emphasis, 3 table-caption and 1 file-length findings. The bold leads became 19 description-list items (TL;DR 2, 1.d 5, and the whole Unverified list, 12, so it stays one description list) and 7 plain `Term:` labels in section 3, whose lists open with a plain item. Three bold spans lost their outer marker, three tables got captions, and the doc became an index of five children, with section 1 split again into five. Each contents entry has a recap. `jorf.js` names the section 1 index. This entry was written after the edits, from the plan made before them; a trial split on a scratch copy came first.
 
 ### Violation Checklist
 - [ ] **Complexity Creep**: none (1 comment line vs 0 source budget, docs excluded).
@@ -2143,7 +2143,7 @@ PASSED. The change matches the Pre-Flight commitment: 23 flagged items and the U
 ### Verification Results
 `.artifacts/gov-sources-lint/verification_matrix.md`
 
-6/6 subtasks PASS. org-review lint 0 findings on all 12 Org files, 192/192 tests, eslint 0 errors, every `file:` link resolves, accented paths NFC in git.
+6/6 subtasks PASS. org-review lint 0 findings on all 11 Org files, 192/192 tests, eslint 0 errors, every `file:` link resolves, accented paths NFC in git.
 
 ### Residual risk carried to handover
 - Prose cross-references ("see 1.e", "§3.c") now name sections in other files; the index lists them all.

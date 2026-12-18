@@ -4,7 +4,7 @@
 #+startup: showall indent
 
 * Unverified / could not confirm
-- Légifrance API FAQ ::
+- Légifrance API FAQ :: The FAQ
   ([[https://www.legifrance.gouv.fr/contenu/pied-de-page/foire-aux-questions-api][www.legifrance.gouv.fr/contenu/pied-de-page/foire-aux-questions-api]]) and the
   *CGU PDF* both return 403 (bot challenge). The lastNJo → jorfCont → jorf flow,
   the =nbElement < 2500= limit and the "jorf better than getJoWithNor" advice
@@ -17,26 +17,26 @@
   Swagger declares only =implicit= and =accessCode= OAuth flows. The PISTE guide
   documents =client_credentials= as the way to get a production token for PISTE
   APIs in general. I could not test an authenticated call without an account.
-- Live response shape of =/consult/jorfCont= :: Including whether
+- Live response shape of =/consult/jorfCont= :: That includes whether
   =structure.liens= is filled at the top level or nested under =tms=. I have it
   from the Swagger only, with no authenticated call.
 - =https://www.legifrance.gouv.fr/jorf/id/JORFTEXT…= permalink :: It is the
   widely used form but returned 403 to automated clients. =ID_ELI= links come
   from the data itself.
-- Time the JO goes live on Légifrance :: relative to the DILA night increment. I
-  did not find an official statement. data.gouv.fr only says texts reach
+- Time the JO goes live on Légifrance, relative to the DILA night increment ::
+  I did not find an official statement. data.gouv.fr only says texts reach
   Légifrance "within 24 hours of publication".
-- Whether an evening increment ever carries a text absent from that morning's
-  night file :: I checked one day (14 Oct 2026): 49 out of 49 were
-  re-deliveries.
+- Evening increments with new texts :: Whether an evening increment ever carries
+  a text absent from that morning's night file. I checked one day (14 Oct 2026):
+  49 out of 49 were re-deliveries.
 - Ordonnances per month over a longer period :: The sample is June to
   mid-October 2026 only.
 - info.gouv.fr RSS feed URL :: The footer reportedly links one, but the site
   blocks automated clients (403), so I could not locate or test it.
-- Assemblée nationale zip internals :: (how a projet de loi is typed, field
-  names). The download was truncated at 10 MiB in this environment, so I did not
-  inspect it.
-- Official refresh schedules :: for the AN and Sénat dumps. Daily is inferred
+- Assemblée nationale zip internals :: How a projet de loi is typed, and the
+  field names. The download was truncated at 10 MiB in this environment, so I
+  did not inspect it.
+- Official refresh schedules for the AN and Sénat dumps :: Daily is inferred
   from one =Last-Modified= observation each.
-- vie-publique domain move :: to =vie-publique.gouv.fr= (mentioned in search
-  results). Not checked. =www.vie-publique.fr= still answered 200 on 2026-10-15.
+- vie-publique domain move to =vie-publique.gouv.fr= :: Mentioned in search
+  results. Not checked. =www.vie-publique.fr= still answered 200 on 2026-10-15.

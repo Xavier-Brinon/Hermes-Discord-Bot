@@ -42,7 +42,7 @@ complexity_tier: STANDARD
 ## Orthogonal Issues (noticed, skipped)
 - Prose cross-references ("see 1.e", "§3.c", "see Unverified") now point to sections in other files; they are prose, not links, and still name a section the index lists — why not now: turning them into links rewords the research.
 - `git diff --name-only` quotes non-ASCII paths unless `core.quotepath=false`, so `scope-adherence.sh` sees the accented child paths as bleed; this run passes `core.quotepath=false` through the environment — why not now: a tooling fix, its own ticket.
-- Unflagged bold leads stay in lists the lint does not flag (Night/Evening, 1.c volumes, the Élysée RSS item) — why not now: lint-clean already, and converting them is rewording.
+- Unflagged bold leads stay in lists the lint does not flag (Night/Evening, 1.c volumes, the Élysée RSS item) — why not now: lint-clean already, and converting them is rewording. The exception is the Unverified list, converted whole so it stays one description list.
 
 ## Orphan Tracking
 - None: no code symbol changes.
