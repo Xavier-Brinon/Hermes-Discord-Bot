@@ -2143,7 +2143,7 @@ PASSED. The change matches the Pre-Flight commitment. The lint at `056e2cd` gave
 ### Verification Results
 `.artifacts/gov-sources-lint/verification_matrix.md`
 
-6/6 subtasks PASS. org-review lint 0 findings on all 11 Org files, 192/192 tests, eslint 0 errors, every `file:` link resolves, accented paths NFC in git.
+7/7 subtasks PASS. org-review lint 0 findings on all 11 Org files, 192/192 tests, eslint 0 errors, every `file:` link resolves, accented paths NFC in git.
 
 ### Residual risk carried to handover
 - Prose cross-references ("see 1.e", "§3.c") now name sections in other files; the index lists them all.

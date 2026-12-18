@@ -1,6 +1,6 @@
 ---
 artifact_type: metrics_rollup
-timestamp: 2026-12-18T21:10:57Z
+timestamp: 2026-12-18T21:11:44Z
 source_count: 61
 ---
 
@@ -159,4 +159,4 @@ they do not represent current drift. Canonical definition:
 | 2026-11-23T21:28:00Z | rate-limiter | 100% |
 | 2026-11-23T21:31:00Z | dep-audit-cleanup | 100% |
 | 2026-11-24T11:06:20Z | url-guard-recap-order | 100% |
-| 2026-12-18T21:10:51Z | gov-sources-lint | 100% |
+| 2026-12-18T21:11:38Z | gov-sources-lint | 100% |

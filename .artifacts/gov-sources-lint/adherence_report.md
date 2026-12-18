@@ -1,7 +1,7 @@
 ---
 artifact_type: adherence_report
 task_id: gov-sources-lint
-timestamp: 2026-12-18T21:10:51Z
+timestamp: 2026-12-18T21:11:38Z
 complexity_score: 3
 complexity_tier: STANDARD
 ---
