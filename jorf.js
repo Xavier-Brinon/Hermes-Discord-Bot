@@ -4,7 +4,7 @@
 // a directory listing plus one small .tar.gz per increment, with one flat XML per text. No
 // token, no scraping. Légifrance itself sits behind a bot challenge, so the bot never browses
 // it; Hermes only writes French text from the facts returned here.
-// Source details: docs/research/french-gov-activity-sources.org §1.
+// Source details: docs/research/french-gov-activity-sources/1-journal-officiel-lois-et-décrets-jorf.org.
 //
 // Two outcomes must stay distinct. "No JO today" (Monday, the day after a public holiday) is a
 // normal empty result. A failed download is an exception. The recap posts a joke on a quiet

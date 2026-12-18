@@ -1,0 +1,21 @@
+#+title: 1.c Publication days and volumes
+#+date: 2026-10-15
+#+options: toc:2 num:nil ^:{}
+#+startup: showall indent
+
+* 1.c Publication days and volumes
+- *6 editions a week* ([[https://echanges.dila.gouv.fr/OPENDATA/JORF/DILA_JORF_Presentation_20170824.pdf][DILA fiche]]).
+- /Observed/ over 115 JO dates from 2026-06-01 to 2026-10-15:
+  - Tuesday to Sunday only. There were *0 Mondays*.
+  - There was also *no JO on the day after a public holiday*: Wednesday
+    2026-07-15 (after 14 July) and Sunday 2026-08-16 (after 15 August).
+  - The listing likewise has no night increment on Mondays (e.g. 2026-10-05 and
+    2026-10-12 only have an evening file).
+  - The API exposes =GET /misc/datesWithoutJo= to get this list authoritatively.
+- *Texts per JO* (/observed/, open-data scope): min 36, *median 83*, max 182.
+- *Ordonnances per month* (/observed/, by =DATE_PUBLI=): June 3, July 4, August
+  0, September 0, October 1--15 0. *Lois*: 12 / 10 / 9 / 0 / 1. *Décrets*: 303 /
+  385 / 388 / 285 / 117 (half month).
+- So ordonnances are rare: 0--4 a month in this sample, bunched before the
+  summer break. "Typically" depends heavily on the parliamentary calendar, and
+  this is a sample of only 4.5 months.

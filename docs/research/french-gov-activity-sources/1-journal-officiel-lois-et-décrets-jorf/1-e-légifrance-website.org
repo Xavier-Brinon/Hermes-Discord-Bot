@@ -1,0 +1,10 @@
+#+title: 1.e Légifrance website
+#+date: 2026-10-15
+#+options: toc:2 num:nil ^:{}
+#+startup: showall indent
+
+* 1.e Légifrance website
+=https://www.legifrance.gouv.fr/…= returns *HTTP 403 with a "Just a moment..."
+bot-challenge page* to curl, WebFetch and a headless Firefox (/observed/ on
+=/jorf/id/…=, =/eli/…=, =/jorf/jo/…=). Scraping Légifrance HTML is not viable.
+The links are still fine for humans clicking them in Discord.

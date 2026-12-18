@@ -1,7 +1,7 @@
 ---
 artifact_type: metrics_rollup
-timestamp: 2026-11-24T11:06:59Z
-source_count: 60
+timestamp: 2026-12-18T21:07:06Z
+source_count: 61
 ---
 
 # Metrics — @YackShavingSkill
@@ -34,6 +34,7 @@ they do not represent current drift. Canonical definition:
 | gateway-autostart | STANDARD | PASS | 100% |
 | global-error-handlers | STANDARD | PASS | 100% |
 | glossary-org | TRIVIAL | PASS | 100% |
+| gov-sources-lint | STANDARD | PASS | 100% |
 | health-check-docs | TRIVIAL | PASS | 100% |
 | help-reply-to-continue | TRIVIAL | PASS | 100% |
 | hermes-call-timing | STANDARD | PASS | 100% |
@@ -84,9 +85,9 @@ they do not represent current drift. Canonical definition:
 ## Rollup
 | Metric | Value |
 |--------|-------|
-| Total tasks | 60 |
+| Total tasks | 61 |
 | PASS rate (Reflex) | 97% |
-| Mean Scope Adherence | 97.2% |
+| Mean Scope Adherence | 97.3% |
 
 ## Violations by type
 | Type | Count across all tasks |
@@ -158,3 +159,4 @@ they do not represent current drift. Canonical definition:
 | 2026-11-23T21:28:00Z | rate-limiter | 100% |
 | 2026-11-23T21:31:00Z | dep-audit-cleanup | 100% |
 | 2026-11-24T11:06:20Z | url-guard-recap-order | 100% |
+| 2026-12-18T21:06:41Z | gov-sources-lint | 100% |

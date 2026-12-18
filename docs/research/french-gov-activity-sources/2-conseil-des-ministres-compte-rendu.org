@@ -1,0 +1,72 @@
+#+title: 2. Conseil des ministres compte rendu
+#+date: 2026-10-15
+#+options: toc:2 num:nil ^:{}
+#+startup: showall indent
+
+* 2. Conseil des ministres compte rendu
+** Where it is published
+1. *elysee.fr*. Pattern:
+   =https://www.elysee.fr/emmanuel-macron/YYYY/MM/DD/compte-rendu-du-conseil-des-ministres-du-<D>-<mois>-<YYYY>=.
+   Example: [[https://www.elysee.fr/emmanuel-macron/2026/10/14/compte-rendu-du-conseil-des-ministres-du-14-octobre-2026][14 Oct 2026]].
+   - The day is not zero-padded (=du-1-octobre-2026=).
+   - Older slugs include the weekday (=…-du-mercredi-22-decembre-2021=).
+   - Do not build the URL yourself. Take it from the feed.
+   - Plain curl gets HTTP 200 (/observed/).
+2. *info.gouv.fr*. Pattern:
+   =https://www.info.gouv.fr/conseil-des-ministres/compte-rendu-du-conseil-des-ministres-du-DD-MM-YYYY=.
+   Example: [[https://www.info.gouv.fr/conseil-des-ministres/compte-rendu-du-conseil-des-ministres-du-14-10-2026][14-10-2026]]. Listing: [[https://www.info.gouv.fr/conseil-des-ministres][www.info.gouv.fr/conseil-des-ministres]].
+   - Returns *HTTP 403 / bot challenge* to curl, WebFetch and =/rss=
+     (/observed/; robots.txt mentions Incapsula paths).
+   - It offers a weekly CM newsletter: [[https://www.info.gouv.fr/newsletter][www.info.gouv.fr/newsletter]].
+3. *vie-publique.fr*. It republishes each CM item as a separate "discours" entry
+   (see §3.c).
+
+** Machine-readable feed
+- *Élysée RSS 2.0: [[https://www.elysee.fr/feed][www.elysee.fr/feed]]* (/observed/). It has 50 items mixing
+  every Élysée publication, and compte rendu items are titled =Compte rendu du
+  Conseil des ministres du …=.
+  - Example item: =<pubDate>Wed, 14 Oct 2026 15:10:00
+    +0000</pubDate><link>…/2026/10/14/compte-rendu-du-conseil-des-ministres-du-14-octobre-2026</link>=.
+  - The =<description>= is only a teaser, so fetch the page for the content.
+- Sitemaps are listed in [[https://www.elysee.fr/robots.txt][www.elysee.fr/robots.txt]] (e.g.
+  =sitemap.publication.xml=) and can serve as a backfill index.
+- I found no JSON or open-data API for the compte rendu itself. *You still have
+  to parse one HTML page, but there is no crawling.*
+
+** Timing
+/Observed/ =og:article:published_time= and feed pubDate, Paris time.
+
+#+caption: When the compte rendu went online, by council date
+| Date        | Published at |
+|-------------+--------------|
+| 14 Oct 2026 | 17:10        |
+| 1 Oct 2026  | 17:50        |
+| 3 Jun 2026  | 16:50        |
+| 27 May 2026 | 15:05        |
+| 20 May 2026 | 16:55        |
+| 6 May 2026  | 22:55        |
+| 29 Apr 2026 | 18:20        |
+| 22 Apr 2026 | 17:20        |
+
+- The range is roughly mid-afternoon to late evening on CM day. It is reliably
+  in place by the next morning's 9h post.
+- The CM is usually on Wednesday, but not always: the 1 Oct 2026 council was on
+  a Thursday. The last three councils were 16 Sep, 1 Oct and 14 Oct 2026, so *do
+  not assume weekly*. Detect the item from the feed instead.
+
+** Page structure
+/Observed/ on the 14 Oct 2026 elysee.fr page.
+
+- =<h1>Compte rendu du Conseil des ministres du 14 octobre 2026.</h1>=
+- Section =<h2>= in capitals: =PROJETS DE LOI=, =DECRET=, =MESURES D'ORDRE
+  INDIVIDUEL=.
+- One =<h3>= per item, e.g. =DISPOSITIONS RELATIVES AU SECTEUR NUCLEAIRE= or
+  =RATIFICATION DE L'ORDONNANCE DU 27 JUILLET 2026 …=.
+- Other councils also have =ORDONNANCE(S)=, =COMMUNICATION(S)= and similar
+  sections. Treat =<h2>= text as a free label, not an enum.
+- The article body is repeated in the HTML (modal or print copies), so take the
+  first occurrence only.
+
+** Verdict
+RSS for discovery plus one HTML page parse. Pure machine-readable data exists
+only through vie-publique (§3.c), and it lags.

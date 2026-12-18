@@ -1,0 +1,89 @@
+#+title: 1.b Légifrance API via PISTE
+#+date: 2026-10-15
+#+options: toc:2 num:nil ^:{}
+#+startup: showall indent
+
+* 1.b Légifrance API via PISTE
+** Catalogue and spec
+- The API is "Légifrance", v2.4.2, REST, with "need_approval: No". The CGU file
+  is =CGU_Legifrance_API_VF_15-12-2022= ([[https://piste.gouv.fr/api-catalog-sandbox?filter=legifrance][PISTE catalogue]]).
+- The Swagger 2.0 spec is publicly viewable on the [[https://piste.gouv.fr/index.php?option=com_apiportal&view=apitester&usage=api&apitab=tests&apiName=L%C3%A9gifrance&apiId=7e5a0e1d-ffcc-40be-a405-a1a5c1afe950&managerId=3&type=rest&apiVersion=2.4.2&Itemid=179&swaggerVersion=2.0&lang=fr][PISTE API tester]]
+  (/observed/).
+- Base path: =/dila/legifrance/lf-engine-app=.
+- The data.gouv.fr service page lists access as "Restreint", free after sign-up
+  ([[https://www.data.gouv.fr/dataservices/legifrance][data.gouv.fr/dataservices/legifrance]]).
+
+** Hosts
+Source: [[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][PISTE user guide §12.2]].
+
+|            | API                                 | Token                                                 |
+|------------+-------------------------------------+-------------------------------------------------------|
+| Sandbox    | =https://sandbox-api.piste.gouv.fr= | =https://sandbox-oauth.piste.gouv.fr/api/oauth/token= |
+| Production | =https://api.piste.gouv.fr=         | =https://oauth.piste.gouv.fr/api/oauth/token=         |
+
+The Swagger notes that sandbox data "ne sont pas identiques à celles de
+Production" and that the sandbox "peut être indisponible" (/observed/ in the
+Swagger =info.description=).
+
+** Sign-up steps
+Source: [[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][user guide]], TOC §2, §5--7, §10.
+
+1. Create a piste.gouv.fr account.
+2. Accept the API CGU (§5).
+3. A SANDBOX application is created for you automatically (§6.1). Attach the
+   Légifrance API to it (§6.2).
+4. For production, create an application (§7.1), generate an OAuth ID
+   (client_id/secret, §7.5), and subscribe it to the Légifrance API (§10).
+5. Regenerate the secret about every 3 months (recommended, §7.6).
+
+** OAuth2 flow
+Source: [[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][user guide §9, p. 29--31]].
+
+#+begin_example
+POST https://oauth.piste.gouv.fr/api/oauth/token
+Content-Type: application/x-www-form-urlencoded
+grant_type=client_credentials&client_id=…&client_secret=…&scope=openid
+→ {"access_token":"…","token_type":"Bearer","expires_in":3600,"scope":"openid"}
+#+end_example
+
+- Send =Authorization: Bearer <token>= on every call. The token lasts 3600 s.
+- PISTE follows RFC 6749.
+- /Observed/: both token URLs answer =400 invalid_client= to dummy credentials,
+  so they are live.
+
+** JO endpoints
+All are =POST= with a JSON body (/observed/ in the Swagger).
+
+#+caption: Légifrance JO endpoints in the PISTE Swagger
+| Endpoint                   | Request body (Swagger def)                                                                                                                        | Returns                                                                                                                                                                                                                                                      |
+|----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| =/consult/lastNJo=         | =LastNElementRequest {nbElement}=                                                                                                                 | =GetJorfContResponse {containers[], totalNbResult}=: the last N JO containers                                                                                                                                                                                |
+| =/consult/jorfCont=        | =JorfContConsultRequest {id?, num?, date?, start{year,month,dayOfMonth}?, end?, searchText?, pageNumber, pageSize (max 100), highlightActivated}= | List of JO containers / sommaires. =FullConteneur.structure= is a =StructureTxt {liens[], tms[]}=, and each =LienTxt= has =id, titre, nature, ministere, emetteur, autorite, etat, numSequence, ordre=. That is everything a recap needs in a single call. |
+| =/consult/jorf=            | =JorfConsultRequest {textCid, searchedString?}=                                                                                                   | Full text: =nature, title, nor, ministere?/signers, dateParution, eli, articles[], …=                                                                                                                                                                        |
+| =/consult/getJoWithNor=    | ={nor}=                                                                                                                                           | Text by NOR                                                                                                                                                                                                                                                  |
+| =GET /misc/datesWithoutJo= | none                                                                                                                                              | Dates without a JO                                                                                                                                                                                                                                           |
+
+I did not find =/list/jo= in the spec. The =/list/*= controllers cover =bodmr=,
+=dossiersLegislatifs=, =loda=, =code=, =debatsParlementaires=,
+=questionsEcritesParlementaires= and similar (/observed/). The suggested flow is
+lastNJo → jorfCont → jorf, with =nbElement < 2500= and =jorf= preferred over
+=getJoWithNor= because not every text has a NOR. This comes from
+the [[https://www.legifrance.gouv.fr/contenu/pied-de-page/foire-aux-questions-api][Légifrance API FAQ]]. That page returned 403 to me, so the steps are taken
+from search-engine extracts (see Unverified).
+
+** Quotas
+- The default per application is *20 requests/second*. Going over returns
+  HTTP 429. PISTE admins or the API provider can change it, or you can request a
+  change ([[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][user guide §7.7, p. 27]]).
+- The SANDBOX app is capped at *1,000,000 calls/day* ([[https://piste.gouv.fr/images/com_apiportal/documentation/UserGuide_navigation_FR.pdf][guide §6.4, p. 21]]).
+- Légifrance-specific quotas are shown only in the PISTE console ([[https://www.data.gouv.fr/dataservices/legifrance][data.gouv.fr]]).
+- A daily recap needs about 2 calls, so quotas are not a concern.
+
+** Terms of use
+- The API is offered "sous
+  conditions": [[https://www.legifrance.gouv.fr/contenu/pied-de-page/open-data-et-api][www.legifrance.gouv.fr/contenu/pied-de-page/open-data-et-api]]
+  (linked from the Swagger).
+- The CGU PDF
+  is
+  [[https://www.legifrance.gouv.fr/contenu/Media/files/pied-de-page/cgu-legifrance-api-vf-15-12-2022_0.pdf][www.legifrance.gouv.fr/contenu/Media/files/pied-de-page/cgu-legifrance-api-vf-15-12-2022_0.pdf]].
+  I could not download it: the bot challenge served HTML instead.

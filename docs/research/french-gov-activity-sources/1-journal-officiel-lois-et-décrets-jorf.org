@@ -1,0 +1,22 @@
+#+title: 1. Journal officiel « Lois et Décrets » (JORF)
+#+date: 2026-10-15
+#+options: toc:2 num:nil ^:{}
+#+startup: showall indent
+
+* Contents
+- [[file:1-journal-officiel-lois-et-décrets-jorf/1-a-dila-open-data-dumps-jorf-and-jorfsimple.org][1.a DILA open-data dumps (JORF and JORFSIMPLE)]] :: the =JORF= and =JORFSIMPLE=
+  dumps, with their licence, increments, weight, archive layout, container and
+  text XML, =NATURE= values and Légifrance links. Read when parsing a night file
+  or picking its name.
+- [[file:1-journal-officiel-lois-et-décrets-jorf/1-b-légifrance-api-via-piste.org][1.b Légifrance API via PISTE]] :: the PISTE catalogue, hosts, sign-up steps,
+  OAuth2 flow, JO endpoints, quotas and terms of use. Read when moving the fetch
+  to the API or debugging an API call.
+- [[file:1-journal-officiel-lois-et-décrets-jorf/1-c-publication-days-and-volumes.org][1.c Publication days and volumes]] :: the days with no JO, the texts per JO and
+  the ordonnances, lois and décrets per month. Read when handling a no-JO day or
+  sizing a recap.
+- [[file:1-journal-officiel-lois-et-décrets-jorf/1-d-recommendation-for-v1-dila-jorfsimple-night-increment.org][1.d Recommendation for v1: DILA JORFSIMPLE night increment]] :: why the
+  =JORFSIMPLE= night increment is the v1 source, and its caveats. Read when
+  changing the v1 fetch or its schedule.
+- [[file:1-journal-officiel-lois-et-décrets-jorf/1-e-légifrance-website.org][1.e Légifrance website]] :: the website's bot challenge, which rules out
+  scraping but not links for humans. Read when linking a text or thinking of
+  scraping Légifrance.

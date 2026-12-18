@@ -1,0 +1,55 @@
+#+title: 3. Later phase (brief)
+#+date: 2026-10-15
+#+options: toc:2 num:nil ^:{}
+#+startup: showall indent
+
+* 3. Later phase (brief)
+** 3.a Assemblée nationale open data
+- Portal: [[https://data.assemblee-nationale.fr/][data.assemblee-nationale.fr/]].
+- Dossiers législatifs for the 17th legislature: [[https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip][JSON zip]] and [[https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.xml.zip][XML zip]]. Both are
+  listed on [[https://data.assemblee-nationale.fr/travaux-parlementaires/dossiers-legislatifs][the dossiers page]].
+- Content: projets and propositions under examination, adopted texts, reports
+  and comptes rendus ([[https://data.assemblee-nationale.fr/travaux-parlementaires/dossiers-legislatifs][page]]).
+- It is a full-snapshot zip (10.9 MB). There is no delta.
+- Freshness :: =Last-Modified: Thu, 15 Oct 2026 06:16:40 GMT= on 15 Oct, so it
+  looks *regenerated daily* (/observed/ on one day only).
+- Government bills would be the documents typed "projet de loi". I could not
+  inspect the zip, because the download was cut at 10 MiB in this environment
+  (see Unverified).
+
+** 3.b Sénat open data (DOSLEG)
+- [[https://data.senat.fr/dosleg/][data.senat.fr/dosleg/]]. Documents deposited at the Sénat since October 1977,
+  projets and propositions included.
+- Formats:
+  - Full PostgreSQL dump: [[https://data.senat.fr/data/dosleg/dosleg.zip][dosleg.zip]], 16 MB.
+  - CSV extracts: [[https://data.senat.fr/data/dosleg/dossiers-legislatifs.csv][dossiers-legislatifs.csv]], [[https://data.senat.fr/data/dosleg/promulguees.csv][promulguees.csv]], [[https://data.senat.fr/data/dosleg/ppl.csv][ppl.csv]] and others.
+- Licence: [[https://data.senat.fr/licence/][data.senat.fr/licence/]].
+- Freshness :: =Last-Modified= 2026-10-15 01:23 GMT on both the zip and the CSV,
+  so it looks *regenerated nightly* (/observed/ on one day only). The page gives
+  no official schedule.
+
+** 3.c vie-publique.fr "Discours publics" metadata
+- Dataset: [[https://www.data.gouv.fr/datasets/discours-publics-metadonnees-de-vie-publique-fr][Métadonnées des Discours publics de Vie-publique.fr]], under Licence
+  Ouverte v2.0.
+- File: [[https://echanges.dila.gouv.fr/OPENDATA/DISCOURS_PUBLICS/vp_discours.json][echanges.dila.gouv.fr/OPENDATA/DISCOURS_PUBLICS/vp_discours.json]], about
+  242 MB as a single JSON array.
+- Docs: [[https://echanges.dila.gouv.fr/OPENDATA/DISCOURS_PUBLICS/][presentation PDF]] and the spec PDF in the same directory.
+- Freshness :: rebuilt daily at about 06:00 Paris (=Last-Modified: Thu, 15 Oct
+  2026 04:00:18 GMT=, /observed/).
+- Newest first :: the server supports =Accept-Ranges: bytes=, so a ~Range:
+  bytes=0-4000000~ request returned the last ~2 weeks (/observed/). That avoids
+  pulling 242 MB.
+- Fields :: =id, titre, url, domaine, prononciation,
+  intervenants[{nom,qualite}], auteur_moral, circonstance, type_emetteur,
+  type_document, thematiques, descripteurs, mise_en_ligne, mise_a_jour=. It is
+  *metadata only, with no speech text* (/observed/).
+- CM coverage :: it includes Conseil des ministres items split one per point,
+  with =type_emetteur: "Conseil des ministres"=. Example: "Conseil des ministres
+  du 1er octobre 2026. Mesures d'ordre individuel.", with =prononciation
+  2026-10-01= and =mise_en_ligne 2026-10-02=.
+- Lag :: the 14 Oct 2026 council was not yet in the 15 Oct 06:00 file. Expect CM
+  items about *D+2 in the morning*, which is too late for a next-morning recap.
+  It is fine for a weekly digest.
+- About 3--16 entries a day are put online (/observed/, October 2026).
+- The DILA open-data index also has =RAPPORTS_PUBLICS/= and
+  =Protocole_du_Gouvernement/= ([[https://echanges.dila.gouv.fr/OPENDATA/][index]]), which I did not investigate.

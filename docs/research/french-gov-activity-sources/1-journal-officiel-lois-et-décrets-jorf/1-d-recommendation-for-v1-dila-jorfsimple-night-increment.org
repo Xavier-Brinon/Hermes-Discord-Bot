@@ -1,0 +1,24 @@
+#+title: 1.d Recommendation for v1: DILA JORFSIMPLE night increment
+#+date: 2026-10-15
+#+options: toc:2 num:nil ^:{}
+#+startup: showall indent
+
+* 1.d Recommendation for v1: DILA =JORFSIMPLE= night increment
+- Simplest :: It is an anonymous HTTPS GET on a directory listing. Pick the file
+  whose name starts =JORFSIMPLE_<today>-0= (00--03h stamp). Then =tar -xz= and
+  parse two kinds of XML. No OAuth, no token refresh, no quota and no account to
+  keep alive.
+- On time :: Today's JO lands at 00:20--02:30 Paris, well before a 9h post. If
+  no =<today>-0…= file exists by 9h, it is a no-JO day (Monday or the day after
+  a holiday). Skip it.
+- Complete for the purpose :: Each text carries nature, full title, ministry,
+  NOR, ELI link and number. The container gives JO order and section headings.
+- No scraping :: It is an official bulk channel under Licence Ouverte.
+  Attribution text is required (DILA, file URL, file name and date).
+- Caveats ::
+  - Node has no built-in tar reader. Use the system =tar= through =execFile=,
+    matching the repo's =execFile= convention, or a small dependency.
+  - Ignore the evening increment, or deduplicate by =ID=, because it re-delivers
+    the same texts.
+  - The API is better only for ad-hoc lookups or search, so keep it as phase 2
+    or fallback.
